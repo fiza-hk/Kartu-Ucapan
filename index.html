@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for my beautiful black cat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050507; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* --- LOGIN SCREEN --- */
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            text-align: center;
+        }
+
+        #login-screen h2 {
+            color: #ff85a1;
+            letter-spacing: 1.5px;
+            font-size: 14px; 
+            line-height: 1.6;
+            margin-bottom: 25px;
+            max-width: 280px; 
+            text-transform: lowercase; 
+            font-weight: 400;
+        }
+
+        input[type="password"] {
+            background: transparent;
+            border: 1px solid #ff85a1;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            width: 200px;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            transition: box-shadow 0.3s;
+        }
+
+        input[type="password"]:focus {
+            box-shadow: 0 0 15px rgba(255, 133, 161, 0.6);
+        }
+
+        button.unlock-btn {
+            background: #ff85a1;
+            color: #08080a;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: 0.3s;
+        }
+
+        button.unlock-btn:hover {
+            background: #ffb6c1;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+        }
+
+        #error-msg {
+            color: #ff4d4d;
+            font-size: 13px;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* --- LETTER CONTAINER (Bingkai Surat Estetik) --- */
+        #letter-container {
+            display: none; 
+            position: relative;
+            width: 350px;
+            height: 560px; 
+            background: linear-gradient(145deg, #121215, #000000);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 133, 161, 0.3);
+            overflow: hidden;
+            animation: borderPulse 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes borderPulse {
+            0% { 
+                box-shadow: 0 0 10px rgba(255, 133, 161, 0.1), inset 0 0 15px rgba(255, 133, 161, 0.05), 0 20px 50px rgba(0,0,0,0.8); 
+                border-color: rgba(255, 133, 161, 0.2); 
+            }
+            100% { 
+                box-shadow: 0 0 20px rgba(255, 133, 161, 0.3), inset 0 0 25px rgba(255, 133, 161, 0.15), 0 20px 50px rgba(0,0,0,0.8); 
+                border-color: rgba(255, 133, 161, 0.6); 
+            }
+        }
+
+        /* Garis Putus-putus di dalam bingkai surat */
+        #letter-container::after {
+            content: '';
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px dashed rgba(255, 182, 193, 0.25);
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 1; 
+        }
+
+        /* Ornamen Sudut dengan Bintang Magis */
+        .corner-decor {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #ff85a1;
+            pointer-events: none;
+            z-index: 5;
+            box-shadow: 0 0 8px rgba(255, 133, 161, 0.4);
+        }
+        .corner-tl { top: 12px; left: 12px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+        .corner-tr { top: 12px; right: 12px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+        .corner-bl { bottom: 12px; left: 12px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+        .corner-br { bottom: 12px; right: 12px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+        .corner-decor::before {
+            content: '✦';
+            position: absolute;
+            color: #ffb6c1;
+            font-size: 15px;
+            text-shadow: 0 0 6px #ff85a1;
+            animation: twinkleStar 2s infinite alternate;
+        }
+        @keyframes twinkleStar { 0% { opacity: 0.5; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.1); } }
+        
+        .corner-tl::before { top: -11px; left: -10px; }
+        .corner-tr::before { top: -11px; right: -10px; }
+        .corner-bl::before { bottom: -11px; left: -10px; }
+        .corner-br::before { bottom: -11px; right: -10px; }
+
+        /* --- ANIMASI PARTICLES (Zoe, Hati, Magic Dust) --- */
+        .particles {
+            position: absolute; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .particle { position: absolute; bottom: -30px; opacity: 0; animation: floatUp infinite ease-in; }
+        .dot { width: 5px; height: 5px; background: #ffb6c1; border-radius: 50%; box-shadow: 0 0 10px #ff85a1, 0 0 20px #ffb6c1; }
+        .zoe-text { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-style: italic; color: #ffb6c1; text-shadow: 0 0 5px rgba(255, 182, 193, 0.8); }
+        .heart-icon { font-size: 13px; color: #ffb6c1; text-shadow: 0 0 5px rgba(255, 182, 193, 0.8); }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-600px) scale(1.5); opacity: 0; }
+        }
+
+        /* --- INTERACTIVE CAKE --- */
+        .cake-container { position: relative; margin: 30px auto 0; cursor: pointer; transition: transform 0.3s; z-index: 10; }
+        .cake-container:hover { transform: scale(1.05); }
+        .cake { position: relative; width: 60px; height: 60px; }
+        .tier-1 { position: absolute; bottom: 0; left: 0; width: 60px; height: 22px; background: #ffb6c1; border-radius: 4px; box-shadow: inset 0 -4px rgba(0,0,0,0.1); }
+        .tier-2 { position: absolute; bottom: 22px; left: 10px; width: 40px; height: 18px; background: #ff85a1; border-radius: 4px 4px 0 0; box-shadow: inset 0 -3px rgba(0,0,0,0.1); }
+        .candle { position: absolute; bottom: 40px; left: 28px; width: 4px; height: 12px; background: #fff; border-radius: 2px; }
+        .flame {
+            position: absolute; bottom: 53px; left: 26.5px; width: 7px; height: 11px; background: #ffd700; border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; animation: flicker 0.6s infinite alternate;
+        }
+
+        @keyframes flicker { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 15px #ffd700, 0 0 25px #ff8c00; } }
+        @keyframes pulseBlow { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 8px #ffb6c1; } 100% { transform: scale(1); opacity: 0.8; } }
+
+        /* --- PAGE MECHANICS --- */
+        .page {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            padding: 40px 30px; box-sizing: border-box;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; opacity: 0; visibility: hidden;
+            pointer-events: none; z-index: 2;
+        }
+        .page.active { visibility: visible; pointer-events: auto; }
+
+        /* Transitions */
+        #page-0.active { animation: fadeInScale 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        @keyframes fadeInScale { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+        #page-1.active { animation: blurIn 1s ease forwards; }
+        #page-2.active { animation: slideUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        @keyframes slideUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+        #page-3.active { animation: slideDown 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        @keyframes slideDown { 0% { opacity: 0; transform: translateY(-30px); } 100% { opacity: 1; transform: translateY(0); } }
+        #page-4.active { animation: zoomBounce 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes zoomBounce { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
+        #page-5.active { animation: slideUp 1s ease forwards; }
+        #page-6.active { animation: blurIn 1.2s ease forwards; }
+        @keyframes blurIn { 0% { opacity: 0; filter: blur(10px); } 100% { opacity: 1; filter: blur(0); } }
+
+        /* --- TYPOGRAPHY --- */
+        .title-pink {
+            color: #ff85a1; font-size: 18px; letter-spacing: 2px;
+            text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+            margin-bottom: 12px; text-shadow: 0 0 10px rgba(255, 133, 161, 0.3);
+        }
+        .subtitle { color: #ffb6c1; font-size: 13px; margin-top: 5px; font-weight: 300; }
+        .letter-font { font-family: 'Cormorant Garamond', serif; color: #ffe4e1; font-size: 19px; line-height: 1.5; margin-bottom: 18px; }
+
+        .page.active .fade-text { opacity: 0; animation: textFadeIn 1.5s ease forwards; }
+        .page.active .delay-1 { animation-delay: 0.4s; }
+        .page.active .delay-2 { animation-delay: 1.2s; }
+        .page.active .delay-3 { animation-delay: 2.0s; }
+        @keyframes textFadeIn { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+        
+        .italic-note { font-style: italic; color: #ffc0cb; font-size: 17px; font-weight: 600; }
+
+        /* --- PHOTO STYLES (Bersih tanpa akar) --- */
+        .photo-wrapper { 
+            position: relative; 
+            display: inline-block; 
+            margin-bottom: 20px; 
+            z-index: 3;
+        }
+        .photo-frame {
+            border: 2px solid rgba(255, 133, 161, 0.4); 
+            border-radius: 8px; /* Ujung sedikit melengkung */
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 133, 161, 0.15); 
+            background-color: #1a1a1a;
+            position: relative; 
+            z-index: 3;
+            display: block;
+        }
+        .photo-frame img { 
+            display: block; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        
+        /* Hiasan Emoticon Kucing Hitam */
+        .cat-dec {
+            position: absolute; 
+            z-index: 10; 
+            font-size: 20px; 
+            filter: drop-shadow(0 0 5px rgba(255, 182, 193, 0.5));
+            animation: catSway 3s infinite alternate ease-in-out;
+        }
+        @keyframes catSway { 0% { transform: translateY(0) rotate(-5deg); } 100% { transform: translateY(-5px) rotate(5deg); } }
+        
+        /* Posisi Kucing */
+        .c-tr { top: -12px; right: -12px; }
+        .c-tl { top: -12px; left: -12px; }
+        .c-br { bottom: -10px; right: -10px; }
+
+        /* Ukuran Foto Khusus */
+        .front-photo { width: 160px; height: 210px; }
+        .my-photo { width: 150px; height: 150px; border-radius: 50%; border: 2px solid #ff85a1; }
+        
+        .gallery-grid {
+            display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 170px 120px; 
+            gap: 15px; width: 100%; margin-top: 10px;
+        }
+        .gallery-grid .main-photo { grid-column: 1 / 3; }
+        .gallery-grid .photo-wrapper { margin-bottom: 0; width: 100%; height: 100%; }
+
+        /* --- STYLES KHUSUS BOUQUET --- */
+        .bouquet-img {
+            width: 220px;
+            height: auto;
+            max-height: 280px;
+            object-fit: contain; 
+            filter: drop-shadow(0 15px 25px rgba(255, 133, 161, 0.3)); 
+            margin-top: 15px;
+            z-index: 3;
+            animation: floatingBouquet 3s ease-in-out infinite;
+        }
+        @keyframes floatingBouquet { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        /* --- NAVIGATION BUTTONS --- */
+        .nav-controls {
+            position: absolute; bottom: 25px; width: 100%;
+            display: flex; justify-content: space-between; padding: 0 30px; box-sizing: border-box; z-index: 10;
+        }
+        .nav-btn {
+            background: transparent; color: #ff85a1; border: 1px solid #ff85a1;
+            padding: 6px 15px; border-radius: 20px; cursor: pointer;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; font-weight: 600;
+        }
+        .nav-btn:hover { background: rgba(255, 133, 161, 0.2); box-shadow: 0 0 10px rgba(255, 133, 161, 0.3); }
+        .nav-btn:disabled { opacity: 0; pointer-events: none; }
+
+        .ambient-glow {
+            position: absolute; width: 250px; height: 250px; background: rgba(255, 133, 161, 0.1);
+            border-radius: 50%; filter: blur(70px); top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 0; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="you_lany.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-screen">
+        <h2>if you're the sweetest blackcat then you know the password</h2>
+        <input type="password" id="pwd" placeholder="Password..." onkeypress="handleEnter(event)">
+        <button class="unlock-btn" onclick="checkPassword()">Unlock</button>
+        <p id="error-msg">it's ur birthday</p>
+    </div>
+
+    <div id="letter-container">
+        
+        <div class="corner-decor corner-tl"></div>
+        <div class="corner-decor corner-tr"></div>
+        <div class="corner-decor corner-bl"></div>
+        <div class="corner-decor corner-br"></div>
+        
+        <div class="particles">
+            <div class="particle dot" style="left: 15%; animation-duration: 4s; animation-delay: 0s;"></div>
+            <div class="particle zoe-text" style="left: 35%; animation-duration: 6s; animation-delay: 1.2s;">zoe</div>
+            <div class="particle dot" style="left: 50%; animation-duration: 4.8s; animation-delay: 0.5s; width: 6px; height: 6px;"></div>
+            <div class="particle heart-icon" style="left: 70%; animation-duration: 5s; animation-delay: 2s;">🤍</div>
+            <div class="particle dot" style="left: 85%; animation-duration: 5s; animation-delay: 0.8s;"></div>
+            <div class="particle heart-icon" style="left: 20%; animation-duration: 5.5s; animation-delay: 2.5s;">🤍</div>
+            <div class="particle zoe-text" style="left: 75%; animation-duration: 6.2s; animation-delay: 1.5s;">zoe</div>
+        </div>
+
+        <div class="ambient-glow"></div>
+
+        <!-- HALAMAN 0: Happy Birthday -->
+        <div class="page active" id="page-0">
+            <div class="photo-wrapper">
+                <div class="cat-dec c-tr">🐈‍⬛</div>
+                <div class="photo-frame front-photo">
+                    <img src="her_photo_1.jpg" alt="Her Photo 1">
+                </div>
+            </div>
+            
+            <h1 class="title-pink">Happy Birthday</h1>
+            <h2 class="subtitle">Scientia Marveline Permata Amasia Zoe</h2>
+        </div>
+
+        <!-- HALAMAN 1: Kue Interaktif -->
+        <div class="page" id="page-1">
+            <h1 class="title-pink" style="text-transform: lowercase; font-size: 16px;">make a wish...</h1>
+            <div class="cake-container" onclick="blowCandle()">
+                <div class="cake">
+                    <div class="tier-1"></div>
+                    <div class="tier-2"></div>
+                    <div class="candle"></div>
+                    <div class="flame" id="candle-flame"></div>
+                </div>
+            </div>
+            <p id="blow-text" class="letter-font italic-note" style="margin-top: 40px; font-size: 15px; animation: pulseBlow 1.5s infinite;">blow the candle</p>
+        </div>
+
+        <!-- HALAMAN 2: Teks Surat 1 -->
+        <div class="page" id="page-2">
+            <h1 class="title-pink">For My Girl</h1>
+            <p class="letter-font fade-text delay-1">Thank you for always being the reason behind my brightest smiles. May your days ahead always be surrounded by warmth, joy, and all the good things you truly deserve.</p>
+            <p class="letter-font fade-text delay-2">Words will never be enough to thank you for simply being you, and for being the constant reason I smile every single day.</p>
+        </div>
+
+        <!-- HALAMAN 3: Teks Surat 2 -->
+        <div class="page" id="page-3">
+            <p class="letter-font fade-text delay-1">I pray that today and all the days ahead bring you nothing but happiness and peace.</p>
+            <p class="letter-font fade-text delay-2">Please, never feel alone, because no matter how far or how heavy the days get, I will always be right here to hold your hand and support you.</p>
+            <p class="letter-font italic-note fade-text delay-3" style="margin-top: 10px;">Happy sweetest day to the owner of my heart—my sweetest black cat, my beautiful alonica, my comforting purple, and my favorite autumn. I LOVE YOU🤍</p>
+        </div>
+
+        <!-- HALAMAN 4: Galeri -->
+        <div class="page" id="page-4">
+            <h1 class="title-pink" style="font-size: 15px; text-transform: lowercase;">look how beautiful she is</h1>
+            <div class="gallery-grid">
+                
+                <div class="photo-wrapper main-photo">
+                    <div class="cat-dec c-tl">🐈‍⬛</div>
+                    <div class="photo-frame" style="width: 100%; height: 100%;"><img src="us_photo.jpg" alt="Us Photo"></div>
+                </div>
+                
+                <div class="photo-wrapper">
+                    <div class="photo-frame" style="width: 100%; height: 100%;"><img src="her_photo_2.jpg" alt="Her Photo 2"></div>
+                </div>
+
+                <div class="photo-wrapper">
+                    <div class="cat-dec c-br" style="font-size: 16px;">🐈‍⬛</div>
+                    <div class="photo-frame" style="width: 100%; height: 100%;"><img src="her_photo_3.jpg" alt="Her Photo 3"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- HALAMAN 5: Bouquet Bunga -->
+        <div class="page" id="page-5">
+            <h1 class="title-pink" style="font-size: 15px; text-transform: lowercase;">flowers for my beautiful girl</h1>
+            <img src="bouquet.png" alt="Flower Bouquet" class="bouquet-img" onerror="this.src='bouquet.jpg';">
+        </div>
+
+        <!-- HALAMAN 6: Foto Kamu -->
+        <div class="page" id="page-6">
+            <div class="photo-wrapper">
+                <div class="cat-dec c-tr" style="font-size: 22px;">🐈‍⬛</div>
+                <div class="photo-frame my-photo">
+                    <img src="my_photo.jpg" alt="My Photo">
+                </div>
+            </div>
+            <p class="letter-font italic-note">"from your strongest retriever"</p>
+        </div>
+
+        <!-- Tombol Navigasi -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prev-btn" onclick="changePage(-1)" disabled>Back</button>
+            <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 7;
+        let candleBlown = false;
+
+        function checkPassword() {
+            const pwd = document.getElementById('pwd').value;
+            const errorMsg = document.getElementById('error-msg');
+            const bgMusic = document.getElementById('bg-music');
+            
+            if (pwd === '12707') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('letter-container').style.display = 'block';
+                bgMusic.volume = 0.6; 
+                bgMusic.play();
+            } else {
+                errorMsg.style.opacity = '1';
+                setTimeout(() => errorMsg.style.opacity = '0', 2000);
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') checkPassword();
+        }
+
+        function blowCandle() {
+            if(candleBlown) return; 
+            
+            candleBlown = true;
+            document.getElementById('candle-flame').style.display = 'none';
+            document.getElementById('blow-text').innerText = "yay! ✨";
+            document.getElementById('blow-text').style.animation = "none";
+            
+            setTimeout(() => {
+                changePage(1);
+            }, 1500);
+        }
+
+        function changePage(direction) {
+            document.getElementById(`page-${currentPage}`).classList.remove('active');
+            currentPage += direction;
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === totalPages - 1;
+
+            if (currentPage === 1) {
+                nextBtn.style.opacity = '0';
+                nextBtn.style.pointerEvents = 'none';
+                
+                candleBlown = false;
+                document.getElementById('candle-flame').style.display = 'block';
+                document.getElementById('blow-text').innerText = "blow the candle";
+                document.getElementById('blow-text').style.animation = "pulseBlow 1.5s infinite";
+            } else {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.pointerEvents = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
